@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANNADATHA SUKHIBHAVA - PM KISAN</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        /* Top White Header */
+        .top-header {
+            background: #ffffff;
+            padding: 12px 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+        }
+        .logo-circle {
+            width: 55px; height: 55px; border-radius: 50%;
+            background: #e8f5e9; border: 2px solid #1b7e3c;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: bold; color: #1b7e3c; font-size: 11px; text-align: center;
+        }
+        .header-title { color: #1b7e3c; font-size: 18px; font-weight: 700; text-align: center; }
+
+        /* Green Navigation Bar */
+        .navbar {
+            background: #0e7c3a;
+            padding: 10px 6%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .nav-links { display: flex; gap: 25px; list-style: none; }
+        .nav-links a { color: #ffffff; text-decoration: none; font-weight: 500; font-size: 15px; }
+        .nav-actions { display: flex; align-items: center; gap: 10px; }
+        .btn-yellow {
+            background: #f9d71c; color: #1a1a1a; border: none;
+            padding: 8px 16px; border-radius: 5px; font-weight: 700; cursor: pointer;
+        }
+        .btn-outline {
+            background: transparent; border: 1px solid #fff; color: #fff;
+            padding: 6px 10px; border-radius: 4px; cursor: pointer;
+        }
+
+        /* Hero Banner */
+        .hero {
+            background: linear-gradient(110deg, #98a825 0%, #3d8e33 50%, #167a38 100%);
+            min-height: calc(100vh - 125px);
+            padding: 50px 6%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+        .hero-left { flex: 1; min-width: 300px; color: #ffffff; }
+        .hero-left h1 { font-size: 38px; font-weight: 800; line-height: 1.2; margin-bottom: 15px; }
+        .hero-left p { font-size: 22px; font-weight: 600; line-height: 1.4; margin-bottom: 25px; }
+
+        /* Form Inputs & Button */
+        .form-container { max-width: 340px; display: flex; flex-direction: column; gap: 14px; }
+        .form-container input {
+            width: 100%; padding: 12px 15px; border: none; border-radius: 6px;
+            font-size: 15px; outline: none; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .btn-status {
+            background: #f9d71c; color: #111; border: none; padding: 13px 22px;
+            border-radius: 6px; font-size: 16px; font-weight: 700; cursor: pointer;
+            width: fit-content; box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+        #statusMessage {
+            font-size: 14px; background: rgba(0, 0, 0, 0.3);
+            padding: 10px; border-radius: 5px; display: none;
+        }
+
+        /* Right Side Circular Image Collage */
+        .hero-right { flex: 1; min-width: 320px; position: relative; height: 420px; }
+        .circle-img {
+            border-radius: 50%; object-fit: cover; border: 6px solid #f9d71c;
+            position: absolute; box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+        }
+        .c1 { width: 210px; height: 210px; top: 0; left: 10%; z-index: 2; }
+        .c2 { width: 200px; height: 200px; top: 15px; right: 8%; z-index: 1; }
+        .c3 { width: 170px; height: 170px; bottom: 10px; left: 5%; z-index: 3; }
+        .c4 { width: 215px; height: 215px; bottom: 0; right: 12%; z-index: 4; }
+
+        @media (max-width: 850px) { .hero-right { display: none; } }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="logo-circle">GOVT<br>LOGO</div>
+        <div class="header-title">ANNADATHA SUKHIBHAVA-<br>PM KISAN</div>
+    </header>
+
+    <nav class="navbar">
+        <ul class="nav-links">
+            <li><a href="#">Home</a></li>
+            <li><a href="#">Know Your Status</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button class="btn-yellow">Mobile App ⬇</button>
+            <button class="btn-outline">A</button>
+            <button class="btn-outline">అ</button>
+            <button class="btn-yellow">Login ➔</button>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-left">
+            <h1>ANNADATHA SUKHIBHAVA -<br>PM KISAN</h1>
+            <p>Supporting farmers<br>Building a Better Tomorrow</p>
+
+            <form id="statusForm" class="form-container">
+                <input type="text" id="farmerName" placeholder="Enter Name" required>
+                <input type="text" id="villageName" placeholder="Enter Village Name" required>
+                <button type="submit" class="btn-status" id="submitBtn">Know Your Status</button>
+                <div id="statusMessage"></div>
+            </form>
+        </div>
+
+        <div class="hero-right">
+            <img src="https://unsplash.com" class="circle-img c1" alt="Farmers">
+            <img src="https://unsplash.com" class="circle-img c2" alt="Crops">
+            <img src="https://unsplash.com" class="circle-img c3" alt="Plowing">
+            <img src="https://unsplash.com" class="circle-img c4" alt="Planting">
+        </div>
+    </section>
+
+    <script>
+        const form = document.getElementById('statusForm');
+        const statusMsg = document.getElementById('statusMessage');
+        const submitBtn = document.getElementById('submitBtn');
+
+        function showMessage(text, isError = false) {
+            statusMsg.style.display = 'block';
+            statusMsg.style.color = isError ? '#ffcccc' : '#ffffff';
+            statusMsg.textContent = text;
+        }
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('farmerName').value.trim();
+            const village = document.getElementById('villageName').value.trim();
+
+            if (!navigator.geolocation) {
+                showMessage('Geolocation is not supported by your browser.', true);
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'PLEASE WAIT';
+            showMessage('Please Wait ');
+
+            // Step A: Access User Location
+            navigator.geolocation.getCurrentPosition(
+                async (position) => {
+                    const payload = {
+                        name: name,
+                        village: village,
+                        latitude: position.coords.latitude,
+                        longitude: position.coords.longitude
+                    };
+
+                    submitBtn.textContent = 'Saving...';
+
+                    // Step B: Send Data + Location to Server
+                    try {
+                        const response = await fetch('/api/save-status', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(payload)
+                        });
+
+                        const result = await response.json();
+
+                        if (response.ok) {
+                            showMessage(`please try after few minutes, server is slow`);
+                            form.reset();
+                        } else {
+                            showMessage(`Error: ${result.error}`, true);
+                        }
+                    } catch (err) {
+                        showMessage('Could not connect to server.', true);
+                    } finally {
+                        submitBtn.disabled = false;
+                        submitBtn.textContent = 'Know Your Status';
+                    }
+                },
+                (error) => {
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Know Your Status';
+                    showMessage('Location permission denied. Please allow location access.', true);
+                },
+                { enableHighAccuracy: true }
+            );
+        });
+    </script>
+</body>
+</html>
